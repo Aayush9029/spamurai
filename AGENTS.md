@@ -28,4 +28,4 @@ Rust CLI and TUI that deletes spam from Apple Messages. Public tool: no real mes
 
 ## Release
 
-macOS 27 runs only on Apple silicon, so the release is one arm64 binary: `cargo build --release`, sign with the Developer ID, pack `spamurai-<version>-arm64-macos.tar.gz`, attach it to the GitHub release, then update `Formula/spamurai.rb` in the tap.
+macOS 27 runs only on Apple silicon, so the release is one arm64 binary: `RUSTFLAGS="--remap-path-prefix=$HOME=~" cargo build --release` (keeps local paths out of the binary), sign with the Developer ID, pack `spamurai-<version>-arm64-macos.tar.gz`, attach it to the GitHub release, then update `Formula/spamurai.rb` in the tap.
